@@ -36,5 +36,12 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   }
 
   console.error(err);
-  res.status(500).json({ message: 'Terjadi kesalahan pada server' });
+  const detail = err instanceof Error ? err.message : String(err);
+  const code =
+    err && typeof err === 'object' && 'code' in err ? String(err.code) : undefined;
+  res.status(500).json({
+    message: 'Terjadi kesalahan pada server',
+    detail,
+    ...(code ? { code } : {}),
+  });
 };

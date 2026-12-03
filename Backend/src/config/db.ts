@@ -15,13 +15,15 @@ function buildConnectionString(rawUrl: string): string {
   }
 }
 
+const rawDatabaseUrl = env.DATABASE_URL || env.POSTGRES_URL;
+
 // Konfigurasi Pool PostgreSQL (otomatis non-SSL untuk localhost, SSL untuk cloud/Vercel)
-const poolConfig: PoolConfig = env.DATABASE_URL
+const poolConfig: PoolConfig = rawDatabaseUrl
   ? {
-      connectionString: isLocalTarget(env.DATABASE_URL)
-        ? env.DATABASE_URL
-        : buildConnectionString(env.DATABASE_URL),
-      ssl: isLocalTarget(env.DATABASE_URL)
+      connectionString: isLocalTarget(rawDatabaseUrl)
+        ? rawDatabaseUrl
+        : buildConnectionString(rawDatabaseUrl),
+      ssl: isLocalTarget(rawDatabaseUrl)
         ? false
         : { rejectUnauthorized: false },
       max: 10,

@@ -4,6 +4,7 @@ import { z } from 'zod';
 const envSchema = z.object({
   PORT: z.coerce.number().default(5000),
   DATABASE_URL: z.string().optional(),
+  POSTGRES_URL: z.string().optional(),
   DB_HOST: z.string().default('127.0.0.1'),
   DB_PORT: z.coerce.number().default(5432),
   DB_USER: z.string().default('postgres'),
